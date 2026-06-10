@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة أستاذ الأحياء - الكتب الإلكترونية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+
+        /* صفحة تسجيل الدخول الرئيسية */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 450px;
+            max-width: 90%;
+        }
+
+        .login-container h1 {
+            text-align: center;
+            color: #2d5a27;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .login-container .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #2d5a27;
+            background: white;
+            color: #2d5a27;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .login-tab.active {
+            background: #2d5a27;
+            color: white;
+        }
+
+        .login-tab:hover {
+            background: #2d5a27;
+            color: white;
+        }
+
+        .login-form {
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #2d5a27;
+            box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #2d5a27;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #1a3a15;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .student-login-btn {
+            background: #007bff;
+        }
+
+        .student-login-btn:hover {
+            background: #0056b3;
+        }
+
+        .verify-code-btn {
+            background: #28a745;
+        }
+
+        .verify-code-btn:hover {
+            background: #1e7e34;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .info-message {
+            background: #cce5ff;
+            color: #004085;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .register-link a {
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back-link a {
+            color: #6c757d;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* الصفحة الرئيسية */
+        .main-page {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .main-page.active {
+            display: flex;
+        }
+
+        /* الشريط العلوي */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-btn {
+            background: #2d5a27;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: #1a3a15;
+        }
+
+        .user-info-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .badge-teacher {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-student {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: #2d5a27;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .sidebar-menu li {
+            padding: 0;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 15px 25px;
+            color: #333;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            border-right: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a:hover {
+            background: #f0f8f0;
+            border-right-color: #2d5a27;
+            color: #2d5a27;
+        }
+
+        .sidebar-menu a.active {
+            background: #f0f8f0;
+            border-right-color: #2d5a27;
+            color: #2d5a27;
+            font-weight: bold;
+        }
+
+        .sidebar-menu a.codes-link {
+            border-right-color: #ffc107;
+        }
+
+        .sidebar-menu a.codes-link:hover {
+            background: #fff9e6;
+            border-right-color: #ffc107;
+            color: #856404;
+        }
+
+        .sidebar-menu a.codes-link.active {
+            background: #fff9e6;
+            border-right-color: #ffc107;
+            color: #856404;
+            font-weight: bold;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            margin-top: 80px;
+            padding: 20px;
+            margin-right: 0;
+            transition: margin-right 0.3s;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .page-header h2 {
+            color: #2d5a27;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        /* صفحة إدارة الأكواد */
+        .codes-page-header {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+            color: white;
+        }
+
+        .codes-page-header h2 {
+            color: white;
+        }
+
+        .generate-code-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-right: 4px solid #ffc107;
+        }
+
+        .generate-code-section h3 {
+            color: #856404;
+            margin-bottom: 20px;
+        }
+
+        .code-generator-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .code-generator-form .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .generate-btn {
+            padding: 12px 30px;
+            background: #ffc107;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .generate-btn:hover {
+            background: #ff9800;
+            color: white;
+        }
+
+        .codes-list {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .codes-list-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .code-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .code-item:hover {
+            background: #f8f9fa;
+        }
+
+        .code-value {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2d5a27;
+            background: #f0f8f0;
+            padding: 5px 15px;
+            border-radius: 5px;
+            letter-spacing: 2px;
+        }
+
+        .code-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .code-uses {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .code-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-expired {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .delete-code-btn {
+            padding: 8px 15px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .delete-code-btn:hover {
+            background: #c82333;
+        }
+
+        .no-codes {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        /* قسم رفع الملفات */
+        .upload-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-right: 4px solid #2d5a27;
+        }
+
+        .upload-section h3 {
+            color: #2d5a27;
+            margin-bottom: 20px;
+        }
+
+        .upload-form {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .file-input-wrapper {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .upload-btn {
+            padding: 12px 30px;
+            background: #2d5a27;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #1a3a15;
+        }
+
+        /* شبكة الكتب */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .book-cover {
+            background: linear-gradient(135deg, #2d5a27 0%, #4a8f3f 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            font-size: 3em;
+        }
+
+        .book-info {
+            padding: 20px;
+        }
+
+        .book-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .book-meta {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .read-btn {
+            flex: 1;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .read-btn:hover {
+            background: #0056b3;
+        }
+
+        .delete-btn {
+            padding: 10px 15px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        /* عارض PDF */
+        .pdf-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+        }
+
+        .pdf-viewer.active {
+            display: block;
+        }
+
+        .pdf-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .pdf-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2001;
+        }
+
+        .close-viewer {
+            padding: 12px 25px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            color: rgba(255,255,255,0.08);
+            font-size: 8em;
+            pointer-events: none;
+            z-index: 2001;
+            white-space: nowrap;
+        }
+
+        .pdf-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .no-books {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة تسجيل الدخول -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <h1>📚 مكتبة الأستاذ</h1>
+            <p class="subtitle">منصة الكتب الإلكترونية لعلم الأحياء</p>
+            
+            <!-- ألسنة التبويب -->
+            <div class="login-tabs">
+                <div class="login-tab active" onclick="switchTab('teacher')">👨‍🏫 دخول الأساتذة</div>
+                <div class="login-tab" onclick="switchTab('student')">🎓 دخول الطلاب</div>
+            </div>
+            
+            <!-- نموذج تسجيل دخول الأستاذ -->
+            <div id="teacherForm" class="login-form active">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="teacherUsername" placeholder="أدخل اسم المستخدم">
+                </div>
+                
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="teacherPassword" placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <button class="login-btn" onclick="teacherLogin()">تسجيل الدخول كأستاذ</button>
+                
+                <div id="teacherError" class="error-message">
+                    اسم المستخدم أو كلمة المرور غير صحيحة
+                </div>
+            </div>
+            
+            <!-- نموذج تسجيل دخول الطالب -->
+            <div id="studentForm" class="login-form">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="studentUsername" placeholder="أدخل اسم المستخدم">
+                </div>
+                
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="studentPassword" placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <button class="login-btn student-login-btn" onclick="studentLogin()">تسجيل الدخول كطالب</button>
+                
+                <div id="studentError" class="error-message">
+                    اسم المستخدم أو كلمة المرور غير صحيحة
+                </div>
+                
+                <div class="register-link">
+                    ليس لديك حساب؟ <a onclick="showCodeVerification()">إنشاء حساب جديد</a>
+                </div>
+            </div>
+            
+            <!-- صفحة التحقق من الكود -->
+            <div id="codeVerificationForm" class="login-form">
+                <h3 style="text-align: center; color: #28a745; margin-bottom: 10px;">🔑 التحقق من الكود</h3>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;">أدخل الكود الذي حصلت عليه من أستاذك</p>
+                
+                <div class="form-group">
+                    <label>كود التسجيل</label>
+                    <input type="text" id="registrationCode" placeholder="أدخل الكود" style="text-align: center; font-size: 1.2em; letter-spacing: 3px;">
+                </div>
+                
+                <button class="login-btn verify-code-btn" onclick="verifyCode()">تحقق من الكود</button>
+                
+                <div id="codeError" class="error-message"></div>
+                <div id="codeSuccess" class="success-message">الكود صحيح! يمكنك الآن إنشاء حسابك.</div>
+                
+                <div class="back-link">
+                    <a onclick="showStudentLogin()">العودة إلى تسجيل الدخول</a>
+                </div>
+            </div>
+            
+            <!-- نموذج تسجيل طالب جديد -->
+            <div id="registerForm" class="login-form">
+                <h3 style="text-align: center; color: #007bff; margin-bottom: 10px;">إنشاء حساب طالب جديد</h3>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;">الكود المستخدم: <strong id="usedCode" style="color: #28a745;"></strong></p>
+                
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="regFullName" placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="regUsername" placeholder="اختر اسم مستخدم">
+                </div>
+                
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="regPassword" placeholder="اختر كلمة مرور (6 أحرف على الأقل)">
+                </div>
+                
+                <div class="form-group">
+                    <label>تأكيد كلمة المرور</label>
+                    <input type="password" id="regConfirmPassword" placeholder="أعد كتابة كلمة المرور">
+                </div>
+                
+                <button class="login-btn student-login-btn" onclick="createStudentAccount()">إنشاء الحساب</button>
+                
+                <div id="registerError" class="error-message"></div>
+                <div id="registerSuccess" class="success-message">تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="mainPage" class="main-page">
+        <!-- الشريط العلوي -->
+        <div class="top-bar">
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <h3>📚 مكتبة أستاذ الأحياء</h3>
+            <div class="user-info-top">
+                <span>👋 مرحباً، <strong id="displayName"></strong></span>
+                <span id="userBadge" class="user-badge"></span>
+                <button class="logout-btn" onclick="logout()">تسجيل خروج</button>
+            </div>
+        </div>
+
+        <!-- طبقة تغطية -->
+        <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+        <!-- الشريط الجانبي -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>القائمة الرئيسية</h3>
+                <button class="close-sidebar" onclick="toggleSidebar()">✕</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a onclick="showPage('grade5')" class="active">الصف الخامس</a></li>
+                <li><a onclick="showPage('grade6')">الصف السادس</a></li>
+                <li><a onclick="showPage('grade7')">الصف السابع</a></li>
+                <li><a onclick="showPage('grade8')">الصف الثامن</a></li>
+                <li><a onclick="showPage('grade9')">الصف التاسع</a></li>
+                <li><a onclick="showPage('grade10')">الصف العاشر</a></li>
+                <li><a onclick="showPage('grade11')">الصف الحادي عشر</a></li>
+                <li><a onclick="showPage('grade12')">الصف الثاني عشر</a></li>
+                <li id="codesMenuItem" style="display:none;"><a onclick="showPage('codes')" class="codes-link">🔑 إدارة الأكواد</a></li>
+            </ul>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content" id="mainContent">
+            <!-- الصفحات سيتم إنشاؤها ديناميكياً -->
+        </div>
+    </div>
+
+    <!-- عارض PDF -->
+    <div id="pdfViewer" class="pdf-viewer">
+        <div class="pdf-container">
+            <div class="pdf-controls">
+                <button class="close-viewer" onclick="closeViewer()">✕ إغلاق</button>
+            </div>
+            <div class="watermark">للمشاهدة فقط - جميع الحقوق محفوظة ©</div>
+            <iframe id="pdfFrame" class="pdf-iframe"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // ============ بيانات الأساتذة والطلاب والأكواد ============
+        
+        // بيانات الأستاذ الافتراضية - يمكنك تعديلها هنا
+        const DEFAULT_TEACHER = {
+            username: 'teacher',
+            password: 'bio2024secure',
+            name: 'أستاذ الأحياء',
+            role: 'teacher'
+        };
+
+        // تحميل بيانات الأساتذة من التخزين
+        function getTeachers() {
+            const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+            if (!teachers.find(t => t.username === DEFAULT_TEACHER.username)) {
+                teachers.push(DEFAULT_TEACHER);
+                localStorage.setItem('teachers', JSON.stringify(teachers));
+            }
+            return teachers;
+        }
+
+        // تحميل بيانات الطلاب من التخزين
+        function getStudents() {
+            return JSON.parse(localStorage.getItem('students') || '[]');
+        }
+
+        function saveStudents(students) {
+            localStorage.setItem('students', JSON.stringify(students));
+        }
+
+        // تحميل الأكواد من التخزين
+        function getCodes() {
+            return JSON.parse(localStorage.getItem('registration_codes') || '[]');
+        }
+
+        function saveCodes(codes) {
+            localStorage.setItem('registration_codes', JSON.stringify(codes));
+        }
+
+        // نظام تخزين الكتب لكل صف
+        function getBooks(grade) {
+            return JSON.parse(localStorage.getItem('books_' + grade) || '[]');
+        }
+
+        function saveBooks(grade, books) {
+            localStorage.setItem('books_' + grade, JSON.stringify(books));
+        }
+
+        // ============ المتغيرات العامة ============
+        let currentUser = JSON.parse(localStorage.getItem('current_user') || 'null');
+        let isTeacher = currentUser?.role === 'teacher';
+        let verifiedCode = null; // الكود الذي تم التحقق منه للتسجيل
+
+        // ============ التهيئة ============
+        function init() {
+            if (currentUser) {
+                if (currentUser.role === 'teacher' || currentUser.role === 'student') {
+                    showMainPage();
+                }
+            }
+            createAllPages();
+        }
+
+        // ============ تبديل ألسنة التبويب ============
+        function switchTab(tab) {
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'teacher') {
+                document.getElementById('teacherForm').classList.add('active');
+            } else if (tab === 'student') {
+                document.getElementById('studentForm').classList.add('active');
+            }
+            
+            document.querySelectorAll('.error-message, .success-message').forEach(m => m.classList.remove('show'));
+        }
+
+        function showStudentLogin() {
+            document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+            document.getElementById('studentForm').classList.add('active');
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.login-tab')[1].classList.add('active');
+            document.querySelectorAll('.error-message, .success-message').forEach(m => m.classList.remove('show'));
+            verifiedCode = null;
+        }
+
+        function showCodeVerification() {
+            document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+            document.getElementById('codeVerificationForm').classList.add('active');
+            document.getElementById('registrationCode').value = '';
+            document.getElementById('codeError').classList.remove('show');
+            document.getElementById('codeSuccess').classList.remove('show');
+            verifiedCode = null;
+        }
+
+        // ============ التحقق من الكود ============
+        function verifyCode() {
+            const codeInput = document.getElementById('registrationCode').value.trim().toUpperCase();
+            const codes = getCodes();
+            const errorDiv = document.getElementById('codeError');
+            const successDiv = document.getElementById('codeSuccess');
+            
+            errorDiv.classList.remove('show');
+            successDiv.classList.remove('show');
+            
+            if (!codeInput) {
+                errorDiv.textContent = 'الرجاء إدخال الكود';
+                errorDiv.classList.add('show');
+                return;
+            }
+            
+            // البحث عن الكود
+            const codeIndex = codes.findIndex(c => c.code === codeInput);
+            
+            if (codeIndex === -1) {
+                errorDiv.textContent = 'الكود غير صحيح. تأكد من الكود وحاول مرة أخرى.';
+                errorDiv.classList.add('show');
+                return;
+            }
+            
+            const code = codes[codeIndex];
+            
+            // التحقق من تاريخ الانتهاء
+            if (code.expiryDate) {
+                const expiryDate = new Date(code.expiryDate);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                if (expiryDate < today) {
+                    errorDiv.textContent = 'انتهت صلاحية هذا الكود. اطلب كوداً جديداً من أستاذك.';
+                    errorDiv.classList.add('show');
+                    return;
+                }
+            }
+            
+            // التحقق من عدد الاستخدامات المتبقية
+            if (code.maxUses && code.usedCount >= code.maxUses) {
+                errorDiv.textContent = 'تم استخدام هذا الكود الحد الأقصى من المرات.';
+                errorDiv.classList.add('show');
+                return;
+            }
+            
+            // الكود صحيح
+            verifiedCode = code.code;
+            successDiv.classList.add('show');
+            
+            // الانتقال إلى صفحة التسجيل بعد ثانية
+            setTimeout(() => {
+                document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+                document.getElementById('registerForm').classList.add('active');
+                document.getElementById('usedCode').textContent = verifiedCode;
+                document.getElementById('registerError').classList.remove('show');
+                document.getElementById('registerSuccess').classList.remove('show');
+            }, 1500);
+        }
+
+        // ============ تسجيل الدخول ============
+        function teacherLogin() {
+            const username = document.getElementById('teacherUsername').value;
+            const password = document.getElementById('teacherPassword').value;
+            const teachers = getTeachers();
+            
+            const teacher = teachers.find(t => t.username === username && t.password === password);
+            
+            if (teacher) {
+                currentUser = {
+                    username: teacher.username,
+                    name: teacher.name,
+                    role: 'teacher'
+                };
+                localStorage.setItem('current_user', JSON.stringify(currentUser));
+                isTeacher = true;
+                
+                document.getElementById('teacherError').classList.remove('show');
+                showMainPage();
+            } else {
+                document.getElementById('teacherError').classList.add('show');
+            }
+        }
+
+        function studentLogin() {
+            const username = document.getElementById('studentUsername').value;
+            const password = document.getElementById('studentPassword').value;
+            const students = getStudents();
+            
+            const student = students.find(s => s.username === username && s.password === password);
+            
+            if (student) {
+                currentUser = {
+                    username: student.username,
+                    name: student.name,
+                    role: 'student'
+                };
+                localStorage.setItem('current_user', JSON.stringify(currentUser));
+                isTeacher = false;
+                
+                document.getElementById('studentError').classList.remove('show');
+                showMainPage();
+            } else {
+                document.getElementById('studentError').classList.add('show');
+            }
+        }
+
+        // ============ إنشاء حساب طالب ============
+        function createStudentAccount() {
+            if (!verifiedCode) {
+                document.getElementById('registerError').textContent = 'انتهت صلاحية التحقق. أعد إدخال الكود.';
+                document.getElementById('registerError').classList.add('show');
+                setTimeout(() => showCodeVerification(), 2000);
+                return;
+            }
+            
+            const fullName = document.getElementById('regFullName').value;
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const errorDiv = document.getElementById('registerError');
+            const successDiv = document.getElementById('registerSuccess');
+            
+            errorDiv.classList.remove('show');
+            successDiv.classList.remove('show');
+            
+            // التحقق من البيانات
+            if (!fullName || !username || !password || !confirmPassword) {
+                errorDiv.textContent = 'الرجاء ملء جميع الحقول';
+                errorDiv.classList.add('show');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'كلمة المرور غير متطابقة';
+                errorDiv.classList.add('show');
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorDiv.textContent = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+                errorDiv.classList.add('show');
+                return;
+            }
+            
+            const students = getStudents();
+            if (students.find(s => s.username === username)) {
+                errorDiv.textContent = 'اسم المستخدم موجود مسبقاً، اختر اسماً آخر';
+                errorDiv.classList.add('show');
+                return;
+            }
+            
+            // التحقق من الكود مرة أخرى قبل التسجيل
+            const codes = getCodes();
+            const codeIndex = codes.findIndex(c => c.code === verifiedCode);
+            
+            if (codeIndex === -1) {
+                errorDiv.textContent = 'الكود غير صالح. اطلب كوداً جديداً.';
+                errorDiv.classList.add('show');
+                verifiedCode = null;
+                return;
+            }
+            
+            const code = codes[codeIndex];
+            
+            if (code.maxUses && code.usedCount >= code.maxUses) {
+                errorDiv.textContent = 'الكود لم يعد صالحاً. اطلب كوداً جديداً.';
+                errorDiv.classList.add('show');
+                verifiedCode = null;
+                return;
+            }
+            
+            // زيادة عدد الاستخدامات
+            codes[codeIndex].usedCount = (codes[codeIndex].usedCount || 0) + 1;
+            saveCodes(codes);
+            
+            // إنشاء الحساب
+            const newStudent = {
+                username: username,
+                password: password,
+                name: fullName,
+                role: 'student',
+                registerDate: new Date().toLocaleDateString('ar-SA'),
+                registeredWithCode: verifiedCode
+            };
+            
+            students.push(newStudent);
+            saveStudents(students);
+            
+            successDiv.classList.add('show');
+            
+            // تفريغ الحقول
+            document.getElementById('regFullName').value = '';
+            document.getElementById('regUsername').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regConfirmPassword').value = '';
+            
+            verifiedCode = null;
+            
+            // العودة إلى صفحة تسجيل الدخول بعد ثانيتين
+            setTimeout(() => {
+                showStudentLogin();
+            }, 2000);
+        }
+
+        // ============ عرض الصفحة الرئيسية ============
+        function showMainPage() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainPage').classList.add('active');
+            document.getElementById('displayName').textContent = currentUser.name;
+            
+            const badge = document.getElementById('userBadge');
+            if (isTeacher) {
+                badge.textContent = 'أستاذ';
+                badge.className = 'user-badge badge-teacher';
+                document.getElementById('codesMenuItem').style.display = 'block';
+            } else {
+                badge.textContent = 'طالب';
+                badge.className = 'user-badge badge-student';
+                document.getElementById('codesMenuItem').style.display = 'none';
+            }
+            
+            createAllPages();
+            showPage('grade5');
+        }
+
+        // ============ إنشاء جميع الصفحات ============
+        function createAllPages() {
+            const mainContent = document.getElementById('mainContent');
+            let html = '';
+            
+            // صفحة إدارة الأكواد (للأستاذ فقط)
+            if (isTeacher) {
+                html += `
+                    <div id="codes" class="page">
+                        <div class="page-header codes-page-header">
+                            <h2>🔑 إدارة أكواد التسجيل</h2>
+                            <p>إنشاء وإدارة أكواد تسجيل الطلاب</p>
+                        </div>
+                        
+                        <div class="generate-code-section">
+                            <h3>🎫 إنشاء كود جديد</h3>
+                            <div class="code-generator-form">
+                                <div class="form-group">
+                                    <label>عدد مرات الاستخدام</label>
+                                    <input type="number" id="maxUses" value="1" min="1" max="100" placeholder="عدد الطلاب المسموح لهم">
+                                </div>
+                                <div class="form-group">
+                                    <label>تاريخ الانتهاء</label>
+                                    <input type="date" id="expiryDate">
+                                </div>
+                                <div class="full-width">
+                                    <button class="generate-btn" onclick="generateCode()">🎫 إنشاء كود جديد</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="codes-list">
+                            <div class="codes-list-header">
+                                📋 الأكواد النشطة
+                            </div>
+                            <div id="codesList"></div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // صفحات الصفوف
+            for (let i = 5; i <= 12; i++) {
+                html += `
+                    <div id="grade${i}" class="page">
+                        <div class="page-header">
+                            <h2>الصف ${getGradeName(i)}</h2>
+                            <p>الكتب والملفات الخاصة بالصف ${getGradeName(i)}</p>
+                        </div>
+                        ${isTeacher ? `
+                        <div id="upload${i}" class="upload-section">
+                            <h3>📤 رفع ملف جديد</h3>
+                            <div class="upload-form">
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="file${i}" accept=".pdf">
+                                </div>
+                                <button class="upload-btn" onclick="uploadPDF('grade${i}')">رفع الملف</button>
+                            </div>
+                        </div>
+                        ` : ''}
+                        <div id="books${i}" class="books-grid"></div>
+                    </div>
+                `;
+            }
+            
+            mainContent.innerHTML = html;
+        }
+
+        function getGradeName(number) {
+            const names = {
+                5: 'الخامس', 6: 'السادس', 7: 'السابع', 8: 'الثامن',
+                9: 'التاسع', 10: 'العاشر', 11: 'الحادي عشر', 12: 'الثاني عشر'
+            };
+            return names[number] || number;
+        }
+
+        // ============ إنشاء كود ============
+        function generateCode() {
+            if (!isTeacher) return;
+            
+            const maxUses = parseInt(document.getElementById('maxUses').value) || 1;
+            const expiryDate = document.getElementById('expiryDate').value;
+            
+            // إنشاء كود عشوائي
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            const newCode = {
+                code: code,
+                maxUses: maxUses,
+                usedCount: 0,
+                expiryDate: expiryDate || null,
+                createdAt: new Date().toLocaleDateString('ar-SA'),
+                createdBy: currentUser.name
+            };
+            
+            const codes = getCodes();
+            codes.unshift(newCode);
+            saveCodes(codes);
+            
+            displayCodes();
+            alert('تم إنشاء الكود بنجاح: ' + code);
+        }
+
+        // ============ حذف كود ============
+        function deleteCode(codeToDelete) {
+            if (!isTeacher) return;
+            
+            if (confirm('هل أنت متأكد من حذف هذا الكود؟')) {
+                let codes = getCodes();
+                codes = codes.filter(c => c.code !== codeToDelete);
+                saveCodes(codes);
+                displayCodes();
+            }
+        }
+
+        // ============ عرض الأكواد ============
+        function displayCodes() {
+            const codes = getCodes();
+            const container = document.getElementById('codesList');
+            
+            if (!container) return;
+            
+            if (codes.length === 0) {
+                container.innerHTML = '<div class="no-codes">لا توجد أكواد حالياً</div>';
+                return;
+            }
+            
+            container.innerHTML = codes.map(code => {
+                // تحديد حالة الكود
+                let statusClass = 'status-active';
+                let statusText = 'نشط';
+                
+                if (code.expiryDate) {
+                    const expiryDate = new Date(code.expiryDate);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    
+                    if (expiryDate < today) {
+                        statusClass = 'status-expired';
+                        statusText = 'منتهي الصلاحية';
+                    }
+                }
+                
+                if (code.maxUses && code.usedCount >= code.maxUses) {
+                    statusClass = 'status-inactive';
+                    statusText = 'مكتمل الاستخدام';
+                }
+                
+                return `
+                    <div class="code-item">
+                        <div class="code-info">
+                            <span class="code-value">${code.code}</span>
+                            <span class="code-uses">
+                                👥 ${code.usedCount || 0} / ${code.maxUses || '∞'}
+                                ${code.expiryDate ? ' | 📅 ' + code.expiryDate : ''}
+                            </span>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <span class="code-status ${statusClass}">${statusText}</span>
+                            <button class="delete-code-btn" onclick="deleteCode('${code.code}')">🗑️ حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============ تسجيل الخروج ============
+        function logout() {
+            currentUser = null;
+            isTeacher = false;
+            verifiedCode = null;
+            localStorage.removeItem('current_user');
+            
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('mainPage').classList.remove('active');
+            
+            document.getElementById('teacherUsername').value = '';
+            document.getElementById('teacherPassword').value = '';
+            document.getElementById('studentUsername').value = '';
+            document.getElementById('studentPassword').value = '';
+            
+            document.querySelectorAll('.error-message, .success-message').forEach(m => m.classList.remove('show'));
+        }
+
+        // ============ الشريط الجانبي ============
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+
+        // ============ عرض الصفحات ============
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const pageElement = document.getElementById(pageName);
+            if (pageElement) {
+                pageElement.classList.add('active');
+            }
+            
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+            
+            if (pageName === 'codes') {
+                displayCodes();
+            } else if (pageName.startsWith('grade')) {
+                displayBooks(pageName);
+            }
+            
+            if (window.innerWidth < 768) {
+                toggleSidebar();
+            }
+        }
+
+        // ============ رفع PDF ============
+        function uploadPDF(grade) {
+            if (!isTeacher) {
+                alert('عذراً، فقط الأساتذة يمكنهم رفع الملفات');
+                return;
+            }
+            
+            const gradeNumber = grade.replace('grade', '');
+            const fileInput = document.getElementById('file' + gradeNumber);
+            
+            if (!fileInput || !fileInput.files[0]) {
+                alert('الرجاء اختيار ملف PDF');
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            
+            if (file.type !== 'application/pdf') {
+                alert('الرجاء اختيار ملف PDF فقط');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const books = getBooks(grade);
+                const newBook = {
+                    id: Date.now(),
+                    title: file.name.replace('.pdf', ''),
+                    fileName: file.name,
+                    data: e.target.result,
+                    uploadDate: new Date().toLocaleDateString('ar-SA'),
+                    size: (file.size / 1024 / 1024).toFixed(2) + ' MB',
+                    uploadedBy: currentUser.name
+                };
+                
+                books.unshift(newBook);
+                saveBooks(grade, books);
+                fileInput.value = '';
+                displayBooks(grade);
+                alert('تم رفع الملف بنجاح!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ============ حذف كتاب ============
+        function deleteBook(grade, bookId) {
+            if (!isTeacher) return;
+            
+            if (confirm('هل أنت متأكد من حذف هذا الكتاب؟')) {
+                let books = getBooks(grade);
+                books = books.filter(book => book.id !== bookId);
+                saveBooks(grade, books);
+                displayBooks(grade);
+            }
+        }
+
+        // ============ عرض الكتب ============
+        function displayBooks(grade) {
+            const books = getBooks(grade);
+            const containerId = 'books' + grade.replace('grade', '');
+            const container = document.getElementById(containerId);
+            
+            if (!container) return;
+            
+            if (books.length === 0) {
+                container.innerHTML = '<div class="no-books">لا توجد كتب متاحة حالياً في هذا الصف</div>';
+                return;
+            }
+            
+            container.innerHTML = books.map(book => `
+                <div class="book-card">
+                    <div class="book-cover">📗</div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-meta">
+                            📅 ${book.uploadDate}<br>
+                            📏 ${book.size}
+                            ${book.uploadedBy ? '<br>👤 ' + book.uploadedBy : ''}
+                        </div>
+                        <div class="book-actions">
+                            <button class="read-btn" onclick="viewPDF('${book.id}', '${grade}')">
+                                📖 قراءة
+                            </button>
+                            ${isTeacher ? `
+                                <button class="delete-btn" onclick="deleteBook('${grade}', '${book.id}')">
+                                    🗑️ حذف
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============ عرض PDF ============
+        function viewPDF(bookId, grade) {
+            const books = getBooks(grade);
+            const book = books.find(b => b.id == bookId);
+            if (!book) return;
+            
+            const viewer = document.getElementById('pdfViewer');
+            const iframe = document.getElementById('pdfFrame');
+            
+            const protectedHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        body {
+                            margin: 0;
+                            padding: 0;
+                            background: #525659;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            min-height: 100vh;
+                        }
+                        embed {
+                            width: 100%;
+                            height: 100vh;
+                        }
+                        .protection-overlay {
+                            position: fixed;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            z-index: 1000;
+                            pointer-events: none;
+                        }
+                        .watermark {
+                            position: fixed;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%) rotate(-45deg);
+                            color: rgba(255,255,255,0.06);
+                            font-size: 8em;
+                            z-index: 999;
+                            pointer-events: none;
+                            white-space: nowrap;
+                            font-family: Arial;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="protection-overlay"></div>
+                    <div class="watermark">للمشاهدة فقط</div>
+                    <embed src="${book.data}" type="application/pdf" width="100%" height="100%">
+                    <script>
+                        document.addEventListener('contextmenu', e => e.preventDefault());
+                        document.addEventListener('keydown', function(e) {
+                            if (e.ctrlKey || e.metaKey || e.key === 'PrintScreen') {
+                                e.preventDefault();
+                                return false;
+                            }
+                        });
+                        document.addEventListener('dragstart', e => e.preventDefault());
+                    <\/script>
+                </body>
+                </html>
+            `;
+            
+            const blob = new Blob([protectedHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            
+            iframe.src = url;
+            viewer.classList.add('active');
+        }
+
+        // ============ إغلاق العارض ============
+        function closeViewer() {
+            const viewer = document.getElementById('pdfViewer');
+            const iframe = document.getElementById('pdfFrame');
+            
+            iframe.src = '';
+            viewer.classList.remove('active');
+        }
+
+        // ============ بدء التطبيق ============
+        init();
+    </script>
+</body>
+</html>
